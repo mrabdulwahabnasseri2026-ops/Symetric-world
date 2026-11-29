@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/*@@LANGDETECT@@*/(function(){try{if(location.hash)return;var c=localStorage.getItem("symLang");if(c){if(c==="en")location.replace("en.html");else if(c==="fr")location.replace("fr.html");return}var L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(function(x){return String(x).toLowerCase()});var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}if(L.some(function(x){return x.indexOf("ar")===0}))return;if(/^Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Aden|Baghdad|Amman|Beirut|Damascus|Gaza|Hebron)|^Africa\/(Cairo|Khartoum)/.test(tz))return;var maghreb=/^Africa\/(Algiers|Tunis|Casablanca|El_Aaiun|Tripoli)/.test(tz);var f=L[0]||"";if(f.indexOf("fr")===0||maghreb)location.replace("fr.html");else if(f.indexOf("en")===0)location.replace("en.html")}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>عالم سيمتريك</title>
 <meta name="description" content="رحلة قطرة في ثلاثة عوالم للعناية بالبشرة: الكولاجين، الهيالورونيك، والفيتامينات.">
@@ -9,6 +10,7 @@
 <link rel="canonical" href="https://world.symetric.sa/">
 <link rel="alternate" hreflang="ar" href="https://world.symetric.sa/">
 <link rel="alternate" hreflang="en" href="https://world.symetric.sa/en.html">
+<link rel="alternate" hreflang="fr" href="https://world.symetric.sa/fr.html">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -88,6 +90,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #start .mono{width:24%;opacity:.95}
 .lsw{position:absolute;z-index:6;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;padding:8px 15px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(11,10,34,.35);color:#fbf3ea;font:500 13px/1.2 Plex,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #hud .lsw{position:static;padding:0;border:0;font:600 12.5px/1 Plex,sans-serif;letter-spacing:.04em;color:inherit;text-decoration:none}
+.lsws{position:absolute;z-index:6;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;display:flex;gap:6px}
+.lsws .lsw{position:static}
+#lang svg{width:19px;height:19px}
+#lmenu{position:absolute;z-index:40;top:calc(58px + env(safe-area-inset-top,0px));inset-inline-end:12px;display:flex;flex-direction:column;min-width:150px;padding:6px;border-radius:16px;background:rgba(14,12,40,.9);box-shadow:0 0 0 1px rgba(217,183,122,.3),0 18px 40px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#lmenu[hidden]{display:none}
+#lmenu .lsw{position:static;display:block;padding:11px 14px;border:0;border-radius:11px;background:none;color:#f4ece4;font:500 15px/1.2 Plex,sans-serif;text-decoration:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#lmenu .lsw[lang=ar]{font-family:Messiri,serif}
+#lmenu .lsw.cur{color:#e8c39c;background:rgba(217,183,122,.12)}
+#lmenu .lsw.cur::after{content:" ✓"}
 #stage[data-tone=light] #hud .lsw{background:rgba(34,29,88,.08)}
 #start h1{margin:0;font:500 9.6cqw/1.4 Messiri,serif}
 #start .greet{display:block;margin-bottom:1.4cqw;font:500 4.4cqw/1.4 Messiri,serif;color:var(--rose);text-shadow:0 1px 14px rgba(8,7,30,.9),0 0 3px rgba(8,7,30,.6)}
@@ -741,7 +752,7 @@ section#ab .seals h5#abSf{margin-top:4px}
 </div>
 
 <section class="card" id="start">
-<a class="lsw" href="en.html" lang="en">English</a>
+<div class="lsws"><a class="lsw" href="en.html" lang="en">English</a><a class="lsw" href="fr.html" lang="fr">Français</a></div>
 <div id="ld" aria-hidden="true"><img class="base" src="img/mono_rose.webp" alt=""><img class="fill" src="img/mono_rose.webp" alt=""><i></i></div>
 <div>
 <span class="greet" id="greet" data-am="صباح الخير" data-noon="أهلًا بكِ" data-pm="مساء الخير"></span><h1>عالم سيمتريك</h1>
@@ -761,8 +772,9 @@ section#ab .seals h5#abSf{margin-top:4px}
 <header id="hud">
 <button id="rd" aria-label="خليني أقرأ"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="p" cx="18" cy="18" r="15"/></svg><span class="a">خليني أقرأ</span><span class="b">كمّلي ‹</span></button>
 <div id="bars"></div>
-<button class="ib" id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" fill="currentColor"><path class="p1" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/><path class="p2" d="M8 5v14l11-7Z"/></svg></button><button class="ib" id="mute" aria-label="كتم الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path id="w1" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="w2" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg></button><a class="ib lsw" id="lang" href="en.html" lang="en" aria-label="English">EN</a>
+<button class="ib" id="pause" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" fill="currentColor"><path class="p1" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/><path class="p2" d="M8 5v14l11-7Z"/></svg></button><button class="ib" id="mute" aria-label="كتم الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path id="w1" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="w2" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg></button><button class="ib" id="lang" aria-label="اللغة" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6M12 3.4C9.6 5.8 8.4 8.7 8.4 12s1.2 6.2 3.6 8.6"/></svg></button>
 </header>
+<nav id="lmenu" hidden><a class="lsw cur" href="index.html" lang="ar" aria-current="true">العربية</a><a class="lsw" href="en.html" lang="en">English</a><a class="lsw" href="fr.html" lang="fr">Français</a></nav>
 
 <div id="pz"><button id="pv" aria-label="السابق"><svg viewBox="0 0 24 24" class="chev"><path d="M9 5l7 7-7 7"/></svg></button><button id="pl" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></button><button id="nx" aria-label="التالي"><svg viewBox="0 0 24 24" class="chev"><path d="M15 5l-7 7 7 7"/></svg></button></div>
 
@@ -1048,6 +1060,12 @@ function setTone(s){stage.dataset.tone=s.tone;bd.style.backgroundImage=`url(${s.
 function enterFg(i){S[i].sndDone=false;S.forEach((s,j)=>{if(j!==i)s.fg.classList.remove('on')});const f=S[i].fg;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function startMedia(s){if(isV(s.src)){const v=s.src;v.currentTime=0;v.play().catch(()=>{if(!s.still||s.src!==v)return;s.src=s.still;for(const i of[0,1])if(srcs[i]===v)setSrc(i,s.still)})}}
 [vOpen,vCol,vHa,vVit,vEnd,vBoxC,vBoxH].forEach(v=>v.addEventListener('playing',()=>{if(idx>=0&&S[idx].src===v&&!tr)sceneSfx(idx)}));
+/* language menu in the HUD */
+const lmenu=$('#lmenu'),lbtn=$('#lang');
+function lmenuShow(v){lmenu.hidden=!v;lbtn.setAttribute('aria-expanded',v?'true':'false')}
+lbtn.addEventListener('click',e=>{e.stopPropagation();lmenuShow(lmenu.hidden)});
+lbtn.addEventListener('pointerdown',e=>e.stopPropagation());lmenu.addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('pointerdown',()=>{if(!lmenu.hidden)lmenuShow(false)});
 /* keep the screen awake: from Start until two minutes after the closing screen.
    Screen Wake Lock where the browser has it; otherwise a tiny silent looping video (in-app browsers, older phones) */
 let wakeOn=false,wakeLk=null,wakeT=0,nsV=null;
@@ -1383,7 +1401,7 @@ mineUI();
 /* language switch: keeps her place and her world */
 let RESUME=0;
 try{const h=new URLSearchParams(location.hash.slice(1)),sN=+h.get('s')||0,w=h.get('w');if(w&&LCOL[w]){myLine=w;mineUI()}if(sN>0&&sN<N)RESUME=sN;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-document.querySelectorAll('.lsw').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const q=new URLSearchParams();if(idx>0&&!ended)q.set('s',idx);if(myLine)q.set('w',myLine);const qs=q.toString();location.href=a.getAttribute('href')+(qs?'#'+qs:'')}));
+document.querySelectorAll('.lsw').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{localStorage.setItem('symLang',a.lang)}catch(_){}if(a.classList.contains('cur')){lmenuShow(false);return}const q=new URLSearchParams();if(idx>0&&!ended)q.set('s',idx);if(myLine)q.set('w',myLine);const qs=q.toString();location.href=a.getAttribute('href')+(qs?'#'+qs:'')}));
 
 /* quiz: pick the drop that matches her skin */
 const QZ=S.findIndex(s=>s.id==='quiz'),QD={col:[.362,.582],ha:[.502,.579],vit:[.642,.582]};

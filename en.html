@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://world.symetric.sa/en.html">
 <link rel="alternate" hreflang="ar" href="https://world.symetric.sa/">
 <link rel="alternate" hreflang="en" href="https://world.symetric.sa/en.html">
+<link rel="alternate" hreflang="fr" href="https://world.symetric.sa/fr.html">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -86,6 +87,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #start .mono{width:24%;opacity:.95}
 .lsw{position:absolute;z-index:6;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;padding:8px 15px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(11,10,34,.35);color:#fbf3ea;font:500 13px/1.2 Plex,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #hud .lsw{position:static;padding:0;border:0;font:600 12.5px/1 Plex,sans-serif;letter-spacing:.04em;color:inherit;text-decoration:none}
+.lsws{position:absolute;z-index:6;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;display:flex;gap:6px}
+.lsws .lsw{position:static}
+#lang svg{width:19px;height:19px}
+#lmenu{position:absolute;z-index:40;top:calc(58px + env(safe-area-inset-top,0px));inset-inline-end:12px;display:flex;flex-direction:column;min-width:150px;padding:6px;border-radius:16px;background:rgba(14,12,40,.9);box-shadow:0 0 0 1px rgba(217,183,122,.3),0 18px 40px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#lmenu[hidden]{display:none}
+#lmenu .lsw{position:static;display:block;padding:11px 14px;border:0;border-radius:11px;background:none;color:#f4ece4;font:500 15px/1.2 Plex,sans-serif;text-decoration:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#lmenu .lsw[lang=ar]{font-family:Messiri,serif}
+#lmenu .lsw.cur{color:#e8c39c;background:rgba(217,183,122,.12)}
+#lmenu .lsw.cur::after{content:" ✓"}
 #stage[data-tone=light] #hud .lsw{background:rgba(34,29,88,.08)}
 #start h1{margin:0;font:500 9.6cqw/1.4 Messiri,serif}
 #start .greet{display:block;margin-bottom:1.4cqw;font:500 4.4cqw/1.4 Messiri,serif;color:var(--rose);text-shadow:0 1px 14px rgba(8,7,30,.9),0 0 3px rgba(8,7,30,.6)}
@@ -636,8 +646,11 @@ section#ab .seals h5#abSf{margin-top:4px}
 .st li{padding:0 0 16px 44px}.st li::before{content:counter(s);right:auto;left:0}.st li::after{right:auto;left:14.5px}
 section#ab .x{left:auto;right:14px}
 .tl{padding:6px 0 4px 48px}.tl .thr{right:auto;left:14px}.tl .thl{right:auto;left:0}.tl .tdrop{right:auto;left:-9px}.st .sn{right:auto;left:-48px}
-#fg-quiz h2{white-space:normal;font-size:7.8cqw;line-height:1.25}
+#fg-quiz h2{white-space:normal;font-size:7.8cqw;line-height:1.25;text-wrap:balance}
+#fg-end .eline{font-size:5.6cqw;line-height:1.42}
 .ctext .lat,#fg-rt .lat{display:none}
+#fg-end .epart{display:block;margin-top:.4cqw;color:rgba(244,236,228,.72);font:400 3.3cqw/1.3 Plex,sans-serif;text-decoration:none;text-align:center}
+#fg-end .epart u{color:#e8c39c;text-decoration:none;border-bottom:1px solid rgba(232,195,156,.5)}
 </style>
 </head>
 <body>
@@ -731,8 +744,9 @@ section#ab .x{left:auto;right:14px}
 <div class="trust fade" style="--dl:7.9s"><button data-lb="img/iso_22716.webp" data-lt="ISO 22716">ISO 22716</button><button data-lb="img/iso_9001.webp" data-lt="ISO 9001">ISO 9001</button><button data-lb="img/iso_14001.webp" data-lt="ISO 14001">ISO 14001</button><button data-ab="abSf">Saudi FDA</button><button data-ab="st2">French-Swiss expertise</button></div>
 <div class="mine fade" id="mine" style="--dl:8.2s"></div>
 <div class="ebot fade" style="--dl:8.5s">
-<a class="go eshop" href="https://symetric.sa/ar/?utm_source=symetric_world&amp;utm_medium=interactive_film&amp;utm_campaign=world_film&amp;utm_content=closing" target="_blank" rel="noopener">Shop the store</a>
+<a class="go eshop" href="https://symetric.sa/en/?utm_source=symetric_world&amp;utm_medium=interactive_film&amp;utm_campaign=world_film&amp;utm_content=closing" target="_blank" rel="noopener">Shop the store</a>
 <div class="erow"><button id="eshare"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>Share</button><button id="eagain"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Watch again</button></div>
+<a class="epart" href="https://wa.me/966550222194?text=Hello%20SYM%C3%89TRIC%2C%20I%E2%80%99m%20interested%20in%20becoming%20a%20partner%20/%20distributor." target="_blank" rel="noopener">Distributor or partner? <u>Contact us</u></a>
 </div>
 </div>
 
@@ -748,7 +762,7 @@ section#ab .x{left:auto;right:14px}
 </div>
 
 <section class="card" id="start">
-<a class="lsw" href="index.html" lang="ar">العربية</a>
+<div class="lsws"><a class="lsw" href="index.html" lang="ar">العربية</a><a class="lsw" href="fr.html" lang="fr">Français</a></div>
 <div id="ld" aria-hidden="true"><img class="base" src="img/mono_rose.webp" alt=""><img class="fill" src="img/mono_rose.webp" alt=""><i></i></div>
 <div>
 <span class="greet" id="greet" data-am="Good morning" data-noon="Welcome" data-pm="Good evening"></span><h1>The World of Symétric</h1>
@@ -768,8 +782,9 @@ section#ab .x{left:auto;right:14px}
 <header id="hud">
 <button id="rd" aria-label="Let me read"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="p" cx="18" cy="18" r="15"/></svg><span class="a">Let me read</span><span class="b">Continue ›</span></button>
 <div id="bars"></div>
-<button class="ib" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path class="p1" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/><path class="p2" d="M8 5v14l11-7Z"/></svg></button><button class="ib" id="mute" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path id="w1" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="w2" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg></button><a class="ib lsw" id="lang" href="index.html" lang="ar" aria-label="العربية">ع</a>
+<button class="ib" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path class="p1" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/><path class="p2" d="M8 5v14l11-7Z"/></svg></button><button class="ib" id="mute" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path id="w1" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="w2" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg></button><button class="ib" id="lang" aria-label="Language" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6M12 3.4C9.6 5.8 8.4 8.7 8.4 12s1.2 6.2 3.6 8.6"/></svg></button>
 </header>
+<nav id="lmenu" hidden><a class="lsw" href="index.html" lang="ar">العربية</a><a class="lsw cur" href="en.html" lang="en" aria-current="true">English</a><a class="lsw" href="fr.html" lang="fr">Français</a></nav>
 
 <div id="pz"><button id="pv" aria-label="Previous"><svg viewBox="0 0 24 24" class="chev"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pl" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg></button><button id="nx" aria-label="Next"><svg viewBox="0 0 24 24" class="chev"><path d="M9 5l7 7-7 7"/></svg></button></div>
 
@@ -808,7 +823,7 @@ section#ab .x{left:auto;right:14px}
 <i class="orn"></i>
 <p class="q">Symétric…<br>because your skin deserves its balance.</p>
 <button class="go" id="abgo">Continue the journey</button>
-<a class="abst" href="https://symetric.sa/ar/?utm_source=symetric_world&amp;utm_medium=interactive_film&amp;utm_campaign=world_film&amp;utm_content=about" target="_blank" rel="noopener">Visit the store ›</a>
+<a class="abst" href="https://symetric.sa/en/?utm_source=symetric_world&amp;utm_medium=interactive_film&amp;utm_campaign=world_film&amp;utm_content=about" target="_blank" rel="noopener">Visit the store ›</a>
 </footer>
 </div>
 </section>
@@ -858,7 +873,7 @@ const COL=S.findIndex(s=>s.id==='col');
 [vBoxC,vBoxH].forEach(v=>v.addEventListener('error',()=>{if(!v.src)return;const B=Object.values(BXS).find(b=>b.v===v);if(B){B.bad=true;if(S[BX].src===v)S[BX].src=B.st}}));
 const N=S.length;
 /* narrator: one line per scene, read over the music */
-const NARR={};
+const NARR={open:'nar_en_1',about:'nar_en_2',quiz:'nar_en_3',col:'nar_en_4',ha:'nar_en_5',vit:'nar_en_6',routine:'nar_en_7',box:'nar_en_8',end:'nar_en_9',hub:'nar_en_hub'};
 
 /* ---------- WebGL ---------- */
 const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false})||cv.getContext('experimental-webgl');
@@ -1055,6 +1070,12 @@ function setTone(s){stage.dataset.tone=s.tone;bd.style.backgroundImage=`url(${s.
 function enterFg(i){S[i].sndDone=false;S.forEach((s,j)=>{if(j!==i)s.fg.classList.remove('on')});const f=S[i].fg;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function startMedia(s){if(isV(s.src)){const v=s.src;v.currentTime=0;v.play().catch(()=>{if(!s.still||s.src!==v)return;s.src=s.still;for(const i of[0,1])if(srcs[i]===v)setSrc(i,s.still)})}}
 [vOpen,vCol,vHa,vVit,vEnd,vBoxC,vBoxH].forEach(v=>v.addEventListener('playing',()=>{if(idx>=0&&S[idx].src===v&&!tr)sceneSfx(idx)}));
+/* language menu in the HUD */
+const lmenu=$('#lmenu'),lbtn=$('#lang');
+function lmenuShow(v){lmenu.hidden=!v;lbtn.setAttribute('aria-expanded',v?'true':'false')}
+lbtn.addEventListener('click',e=>{e.stopPropagation();lmenuShow(lmenu.hidden)});
+lbtn.addEventListener('pointerdown',e=>e.stopPropagation());lmenu.addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('pointerdown',()=>{if(!lmenu.hidden)lmenuShow(false)});
 /* keep the screen awake: from Start until two minutes after the closing screen.
    Screen Wake Lock where the browser has it; otherwise a tiny silent looping video (in-app browsers, older phones) */
 let wakeOn=false,wakeLk=null,wakeT=0,nsV=null;
@@ -1141,7 +1162,7 @@ const COLP=[
   ld:'With marine collagen and vitamin E, it keeps your skin hydrated and smooth, in a fast-absorbing, non-greasy texture.',
   qf:[['sun','Morning &amp; evening'],['drop','After serum'],['step','Step 2']],
   bn:['Deep hydration that keeps skin soft','Supports the natural moisture barrier','Improves skin texture and look','Suits normal and dry skin'],
-  ac:[['col',''],['ve','2%'],['gl','2%'],['b5','0.5%'],['wg','']],rem:{b:'Remind me of my evening ritual',n:'A daily reminder at 9 pm. You can change it in your calendar.',t:'Symétric evening ritual ✨',d:'Marine Collagen Serum (3–4 drops), then the Collagen Cream.',days:'',min:10},tx:['img/tx3_cream','Fast-absorbing, never greasy'],shop:'https://symetric.sa/ar/symetric-marine-collagen-cream/p766938279',k:'cream',sf:['CN-2026-62579','img/sfda_col_cream.webp'],free:['Parabens','Silicones','Mineral oils'],inci:['Aqua','Glyceryl Stearate SE','Coco-Caprylate/Caprate','Cetearyl Alcohol','*Glycerin','Xanthan Gum','*Tocopheryl Acetate','Phenoxyethanol','Benzoic Acid','Dehydroacetic Acid','*Panthenol','Tetrasodium EDTA','Parfum','*Marine Collagen','Propylene Glycol','*Triticum Vulgare Germ Oil'],
+  ac:[['col',''],['ve','2%'],['gl','2%'],['b5','0.5%'],['wg','']],rem:{b:'Remind me of my evening ritual',n:'A daily reminder at 9 pm. You can change it in your calendar.',t:'Symétric evening ritual ✨',d:'Marine Collagen Serum (3–4 drops), then the Collagen Cream.',days:'',min:10},tx:['img/tx3_cream','Fast-absorbing, never greasy'],shop:'https://symetric.sa/en/symetric-marine-collagen-cream/p766938279',k:'cream',sf:['CN-2026-62579','img/sfda_col_cream.webp'],free:['Parabens','Silicones','Mineral oils'],inci:['Aqua','Glyceryl Stearate SE','Coco-Caprylate/Caprate','Cetearyl Alcohol','*Glycerin','Xanthan Gum','*Tocopheryl Acetate','Phenoxyethanol','Benzoic Acid','Dehydroacetic Acid','*Panthenol','Tetrasodium EDTA','Parfum','*Marine Collagen','Propylene Glycol','*Triticum Vulgare Germ Oil'],
   st:['Cleanse your face and neck, then pat dry.','Apply a small amount and massage in circles until absorbed.','Morning and evening, after the Collagen Serum.'],
   tip:'<b>For best results:</b> apply it right after the serum to lock the hydration in.',
   bdg:['Paraben-free','Silicone-free','Mineral-oil-free']},
@@ -1390,7 +1411,7 @@ mineUI();
 /* language switch: keeps her place and her world */
 let RESUME=0;
 try{const h=new URLSearchParams(location.hash.slice(1)),sN=+h.get('s')||0,w=h.get('w');if(w&&LCOL[w]){myLine=w;mineUI()}if(sN>0&&sN<N)RESUME=sN;if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-document.querySelectorAll('.lsw').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const q=new URLSearchParams();if(idx>0&&!ended)q.set('s',idx);if(myLine)q.set('w',myLine);const qs=q.toString();location.href=a.getAttribute('href')+(qs?'#'+qs:'')}));
+document.querySelectorAll('.lsw').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{localStorage.setItem('symLang',a.lang)}catch(_){}if(a.classList.contains('cur')){lmenuShow(false);return}const q=new URLSearchParams();if(idx>0&&!ended)q.set('s',idx);if(myLine)q.set('w',myLine);const qs=q.toString();location.href=a.getAttribute('href')+(qs?'#'+qs:'')}));
 
 /* quiz: pick the drop that matches her skin */
 const QZ=S.findIndex(s=>s.id==='quiz'),QD={col:[.362,.582],ha:[.502,.579],vit:[.642,.582]};
